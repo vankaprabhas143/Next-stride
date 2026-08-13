@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXT STRIDE - AI Career Navigator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen">
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('landing')">
+                <div class="bg-white text-green-600 p-2 rounded-lg font-bold text-xl">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-wide">NEXT STRIDE</span>
+            </div>
+            <div id="nav-actions" class="flex items-center space-x-4">
+                <button onclick="showPage('internships')" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg font-semibold transition">
+                    <i class="fa-solid fa-briefcase mr-1"></i> Internships
+                </button>
+                <button onclick="showLoginModal()" class="bg-green-500 hover:bg-emerald-700 px-4 py-2 rounded-lg font-semibold transition">
+                    <i class="fa-solid fa-right-to-bracket mr-1"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- INTERNSHIP / JOB PAGE VIEW -->
+        <section id="page-internships" class="hidden space-y-8 py-4">
+            <div class="bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-3xl p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <span class="bg-white/15 border border-white/30 text-sm font-semibold px-3 py-1 rounded-full">Career Opportunities</span>
+                        <h2 class="mt-4 text-3xl md:text-4xl font-extrabold">Find internships and jobs that fit your goals</h2>
+                    </div>
+                    <button onclick="showPage('landing')" class="bg-white text-green-700 px-5 py-3 rounded-xl font-bold hover:bg-slate-100 transition">Back to Home</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">Student requirements</h3>
+                    <form id="internship-form" class="space-y-4" onsubmit="handleInternshipSearch(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-600 uppercase block mb-1">Role / Career</label>
+                                <input id="internship-role" type="text" value="Data Science" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-600 uppercase block mb-1">Skills</label>
+                                <input id="internship-skills" type="text" value="Python, SQL, Machine Learning" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-600 uppercase block mb-1">Preferred location</label>
+                                <input id="internship-location" type="text" value="Bangalore" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-600 uppercase block mb-1">Work mode</label>
+                                <select id="internship-mode" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                                    <option value="Remote">Remote</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="On-site">On-site</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-bold text-slate-600 uppercase block mb-1">Experience level</label>
+                            <select id="internship-experience" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                                <option value="Freshers">Freshers / Students</option>
+                                <option value="0-1 years">0-1 years</option>
+                                <option value="1-2 years">1-2 years</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="submit" class="bg-green-600 text-white px-5 py-3 rounded-xl font-bold hover:bg-green-700 transition">
+                                Search internship matches
+                            </button>
+                            <button type="button" onclick="launchGenericJobSearch()" class="bg-slate-900 text-white px-5 py-3 rounded-xl font-bold hover:bg-slate-800 transition">
+                                Search jobs
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="internship-summary" class="mt-6 p-4 bg-green-50 border border-green-100 rounded-xl text-sm text-green-900">
+                        Use your preferred role, skills, and location to find the best internship and job opportunities from trusted public career websites.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">Open public career platforms</h3>
+                    <div class="space-y-3">
+                        <button onclick="openPublicPortal('linkedin')" class="portal-button w-full text-left">
+                            <span><i class="fa-brands fa-linkedin mr-2"></i> LinkedIn Jobs</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                        <button onclick="openPublicPortal('internshala')" class="portal-button w-full text-left">
+                            <span><i class="fa-solid fa-briefcase mr-2"></i> Internshala</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                        <button onclick="openPublicPortal('indeed')" class="portal-button w-full text-left">
+                            <span><i class="fa-solid fa-magnifying-glass mr-2"></i> Indeed</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                        <button onclick="openPublicPortal('glassdoor')" class="portal-button w-full text-left">
+                            <span><i class="fa-solid fa-building mr-2"></i> Glassdoor</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                        <button onclick="openPublicPortal('naukri')" class="portal-button w-full text-left">
+                            <span><i class="fa-solid fa-user-tie mr-2"></i> Naukri</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LANDING PAGE VIEW -->
+        <section id="page-landing" class="space-y-12 py-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Bridging Education & Employability</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+                    Your Personal AI-Powered Career Navigator
+                </h1>
+                <p class="text-slate-600 text-lg">
+                    Students often study subjects without knowing how skills connect to real jobs. NEXT STRIDE bridges the gap between academic progress and real-world industry requirements.
+                </p>
+                <div class="pt-4">
+                    <button onclick="showLoginModal()" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-8 py-3 rounded-xl text-lg font-bold shadow-md hover:shadow-lg transition">
+                        Get Started Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BRIDGE ILLUSTRATION BACKGROUND -->
+            <div class="relative w-full h-64 md:h-80 mb-8 rounded-3xl overflow-hidden shadow-xl">
+                <svg viewBox="0 0 1200 400" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+                    <!-- Sky gradient background -->
+                    <defs>
+                        <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#e0f2fe;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#bbf7d0;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#a7f3d0;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="groundGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#86efac;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#4ade80;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Sky -->
+                    <rect width="1200" height="400" fill="url(#skyGradient)"/>
+                    
+                    <!-- Sun -->
+                    <circle cx="1100" cy="80" r="50" fill="#fbbf24" opacity="0.8"/>
+                    
+                    <!-- Ground -->
+                    <rect y="280" width="1200" height="120" fill="url(#groundGradient)"/>
+                    
+                    <!-- Bridge structure - stone/concrete -->
+                    <rect x="200" y="240" width="800" height="60" fill="#78716c" rx="5"/>
+                    
+                    <!-- Bridge railings -->
+                    <line x1="200" y1="240" x2="200" y2="200" stroke="#57534e" stroke-width="8"/>
+                    <line x1="1000" y1="240" x2="1000" y2="200" stroke="#57534e" stroke-width="8"/>
+                    
+                    <!-- Bridge railing horizontal -->
+                    <line x1="200" y1="210" x2="1000" y2="210" stroke="#78716c" stroke-width="4"/>
+                    
+                    <!-- Bridge steps on left side -->
+                    <rect x="100" y="300" width="40" height="30" fill="#78716c"/>
+                    <rect x="140" y="270" width="40" height="30" fill="#78716c"/>
+                    <rect x="180" y="240" width="40" height="30" fill="#78716c"/>
+                    
+                    <!-- Bridge steps on right side -->
+                    <rect x="1060" y="300" width="40" height="30" fill="#78716c"/>
+                    <rect x="1020" y="270" width="40" height="30" fill="#78716c"/>
+                    <rect x="980" y="240" width="40" height="30" fill="#78716c"/>
+                    
+                    <!-- Student 1: Boy with blue shirt -->
+                    <ellipse cx="350" cy="210" rx="20" ry="25" fill="#fdbf60"/> <!-- head -->
+                    <rect x="330" y="235" width="40" height="30" fill="#3b82f6"/> <!-- body -->
+                    <rect x="315" y="260" width="10" height="25" fill="#fdbf60"/> <!-- left leg -->
+                    <rect x="355" y="260" width="10" height="25" fill="#fdbf60"/> <!-- right leg -->
+                    <rect x="305" y="240" width="8" height="35" fill="#fdbf60"/> <!-- left arm -->
+                    <rect x="377" y="240" width="8" height="35" fill="#fdbf60"/> <!-- right arm -->
+                    <!-- Book in hand -->
+                    <rect x="285" y="270" width="20" height="25" fill="#dc2626" rx="2"/>
+                    <text x="290" y="283" font-size="8" fill="white" font-weight="bold">📖</text>
+                    
+                    <!-- Student 2: Girl with pink shirt -->
+                    <ellipse cx="520" cy="215" rx="20" ry="25" fill="#fdbf60"/> <!-- head -->
+                    <rect x="500" y="240" width="40" height="30" fill="#ec4899"/> <!-- body -->
+                    <rect x="485" y="265" width="10" height="25" fill="#fdbf60"/> <!-- left leg -->
+                    <rect x="525" y="265" width="10" height="25" fill="#fdbf60"/> <!-- right leg -->
+                    <rect x="475" y="245" width="8" height="35" fill="#fdbf60"/> <!-- left arm -->
+                    <rect x="547" y="245" width="8" height="35" fill="#fdbf60"/> <!-- right arm -->
+                    <!-- Book in hand -->
+                    <rect x="455" y="275" width="20" height="25" fill="#7c3aed" rx="2"/>
+                    <text x="460" y="288" font-size="8" fill="white" font-weight="bold">📚</text>
+                    
+                    <!-- Student 3: Boy with orange shirt -->
+                    <ellipse cx="700" cy="212" rx="20" ry="25" fill="#fdbf60"/> <!-- head -->
+                    <rect x="680" y="237" width="40" height="30" fill="#f97316"/> <!-- body -->
+                    <rect x="665" y="262" width="10" height="25" fill="#fdbf60"/> <!-- left leg -->
+                    <rect x="705" y="262" width="10" height="25" fill="#fdbf60"/> <!-- right leg -->
+                    <rect x="655" y="242" width="8" height="35" fill="#fdbf60"/> <!-- left arm -->
+                    <rect x="727" y="242" width="8" height="35" fill="#fdbf60"/> <!-- right arm -->
+                    <!-- Book in hand -->
+                    <rect x="635" y="272" width="20" height="25" fill="#059669" rx="2"/>
+                    <text x="640" y="285" font-size="8" fill="white" font-weight="bold">📘</text>
+                    
+                    <!-- Student 4: Girl with green shirt -->
+                    <ellipse cx="850" cy="218" rx="20" ry="25" fill="#fdbf60"/> <!-- head -->
+                    <rect x="830" y="243" width="40" height="30" fill="#10b981"/> <!-- body -->
+                    <rect x="815" y="268" width="10" height="25" fill="#fdbf60"/> <!-- left leg -->
+                    <rect x="855" y="268" width="10" height="25" fill="#fdbf60"/> <!-- right leg -->
+                    <rect x="805" y="248" width="8" height="35" fill="#fdbf60"/> <!-- left arm -->
+                    <rect x="877" y="248" width="8" height="35" fill="#fdbf60"/> <!-- right arm -->
+                    <!-- Book in hand -->
+                    <rect x="785" y="278" width="20" height="25" fill="#1e40af" rx="2"/>
+                    <text x="790" y="291" font-size="8" fill="white" font-weight="bold">📕</text>
+                    
+                    <!-- Decorative clouds -->
+                    <ellipse cx="150" cy="80" rx="40" ry="25" fill="white" opacity="0.6"/>
+                    <ellipse cx="200" cy="100" rx="35" ry="20" fill="white" opacity="0.6"/>
+                    <ellipse cx="900" cy="120" rx="45" ry="28" fill="white" opacity="0.5"/>
+                    <ellipse cx="950" cy="140" rx="40" ry="23" fill="white" opacity="0.5"/>
+                    
+                    <!-- Inspirational text on bridge -->
+                    <text x="600" y="160" font-size="18" font-weight="bold" fill="#166534" text-anchor="middle" font-family="Arial, sans-serif">Your Journey to Success</text>
+                </svg>
+            </div>
+            
+            <!-- CORE FEATURES GRID -->
+            <div class="grid md:grid-cols-3 gap-6 pt-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">🧑‍🎓</div>
+                    <h3 class="text-xl font-bold mb-2">Skill-to-Career Mapping</h3>
+                    <p class="text-slate-600 text-sm">AI analyzes your coursework, grades, and interests to suggest ideal career paths in real-time.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Gap Analyzer</h3>
+                    <p class="text-slate-600 text-sm">Highlights missing industry skills for target roles and recommends tailored micro-courses and projects.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">🤝</div>
+                    <h3 class="text-xl font-bold mb-2">Internship Matchmaking</h3>
+                    <p class="text-slate-600 text-sm">Connects students with local businesses, startups, and NGOs for hands-on, skill-aligned micro-projects.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">Skills to Learn</h3>
+                    <p class="text-slate-600 text-sm">Based on your current skills and knowledge, this roadmap shows the exact skills you should learn next.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">👨‍🏫</div>
+                    <h3 class="text-xl font-bold mb-2">Mentor Connect</h3>
+                    <p class="text-slate-600 text-sm">Direct guidance from verified faculty and industry mentors to navigate career choices.</p>
+                </div>
+                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-xl font-bold text-indigo-900 mb-2">Target Users</h3>
+                    <p class="text-indigo-700 text-xs mb-3">Designed for College Students, Schools, and Placement Cells to boost hiring rates.</p>
+                    <button onclick="showLoginModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Join Platform</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT DASHBOARD VIEW -->
+        <section id="page-student" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center flex-wrap gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold">Welcome, <span id="student-name-display" class="text-indigo-600">Student</span>!</h2>
+                    <p class="text-slate-500 text-sm" id="student-meta-display">Department | Year</p>
+                </div>
+                <div class="flex items-center space-x-3 bg-indigo-50 px-4 py-2 rounded-xl">
+                    <i class="fa-solid fa-trophy text-amber-500 text-xl"></i>
+                    <div>
+                        <div class="text-xs text-slate-500">Roadmap Progress</div>
+                        <div class="font-bold text-indigo-900 text-sm">Level 2 (350 XP)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI SKILL MAPPING & GAP ANALYZER -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Skill Mapping -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <span>🧑‍🎓</span> Skill-to-Career Mapping
+                        </h3>
+                        <span class="text-xs bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">AI Suggested</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-2">
+                        <div class="text-xs text-slate-500 uppercase font-bold">Detected Key Strengths</div>
+                        <div class="flex flex-wrap gap-2" id="student-skills-tags">
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs font-semibold">Python</span>
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs font-semibold">Mathematics</span>
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs font-semibold">Data Analysis</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold mb-2">Recommended Career Path:</div>
+                        <div class="p-4 border-2 border-indigo-500 bg-indigo-50/30 rounded-xl flex justify-between items-center">
+                            <div>
+                                <h4 id="recommended-role-title" class="font-bold text-indigo-900">Data Scientist / AI Engineer</h4>
+                                <p id="recommended-role-subtitle" class="text-xs text-slate-600">Match score based on coursework & interests</p>
+                            </div>
+                            <span id="recommended-role-score" class="text-xl font-extrabold text-indigo-600">92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gap Analyzer -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <span>📊</span> Skill Gap Analyzer
+                        </h3>
+                        <span class="text-xs bg-amber-100 text-amber-700 font-semibold px-2.5 py-1 rounded-full">Action Needed</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Missing industry skills for <strong id="skill-gap-role" class="text-slate-800">Data Scientist</strong> role:</p>
+                    <div id="skill-gap-list" class="space-y-3">
+                        <div class="flex justify-between items-center text-sm p-3 bg-slate-50 rounded-lg">
+                            <span>Machine Learning (Scikit-Learn)</span>
+                            <button onclick="openLearningResource('ml-course')" class="bg-indigo-600 text-white text-xs px-3 py-1.5 rounded hover:bg-indigo-700">Start Micro-Course</button>
+                        </div>
+                        <div class="flex justify-between items-center text-sm p-3 bg-slate-50 rounded-lg">
+                            <span>SQL & Cloud Databases</span>
+                            <button onclick="openLearningResource('sql-project')" class="bg-indigo-600 text-white text-xs px-3 py-1.5 rounded hover:bg-indigo-700">View Project</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAMIFIED ROADMAP & MATCHMAKING -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Skills Roadmap -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <span>🎯</span> Skills to Learn Based on Your Knowledge
+                    </h3>
+                    <div class="relative border-l-2 border-indigo-200 ml-4 pl-6 space-y-6">
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0 bg-emerald-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                            <h4 class="font-bold text-sm" id="skill-1-title">Skill 1</h4>
+                            <div class="flex flex-wrap gap-2 mt-2" id="skill-1-tags">
+                                <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-semibold">Loading...</span>
+                            </div>
+                            <button onclick="openSkillCourse('skill-1')" class="mt-2 bg-blue-600 text-white text-xs px-3 py-1.5 rounded hover:bg-blue-700 flex items-center gap-1">
+                                <i class="fa-solid fa-play"></i> View Course
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                            <h4 class="font-bold text-sm text-indigo-600" id="skill-2-title">Skill 2</h4>
+                            <div class="flex flex-wrap gap-2 mt-2" id="skill-2-tags">
+                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded font-semibold">Loading...</span>
+                            </div>
+                            <button onclick="openSkillCourse('skill-2')" class="mt-2 bg-indigo-600 text-white text-xs px-3 py-1.5 rounded hover:bg-indigo-700 flex items-center gap-1">
+                                <i class="fa-solid fa-play"></i> View Course
+                            </button>
+                        </div>
+                        <div class="relative opacity-60">
+                            <span class="absolute -left-[31px] top-0 bg-slate-300 text-slate-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                            <h4 class="font-bold text-sm" id="skill-3-title">Skill 3</h4>
+                            <div class="flex flex-wrap gap-2 mt-2" id="skill-3-tags">
+                                <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded font-semibold">Loading...</span>
+                            </div>
+                            <button onclick="openSkillCourse('skill-3')" class="mt-2 bg-slate-600 text-white text-xs px-3 py-1.5 rounded hover:bg-slate-700 flex items-center gap-1">
+                                <i class="fa-solid fa-play"></i> View Course
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Matchmaking -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <span>🤝</span> Internship & Project Matchmaking
+                    </h3>
+                    <div id="matchmaking-list" class="space-y-3">
+                        <div class="border border-slate-200 p-4 rounded-xl hover:border-indigo-300 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-sm">Data Analyst Micro-Internship</h4>
+                                    <span class="text-xs text-slate-500">Local Tech NGO • 4 Weeks Remote</span>
+                                </div>
+                                <span class="bg-indigo-50 text-indigo-600 text-xs px-2 py-1 rounded font-bold">Matches Skills</span>
+                            </div>
+                            <button onclick="applySuggestedOpportunity('Data Analyst Micro-Internship', 'Data Analyst', 'Python SQL Data Analysis dashboard', 'Remote')" class="mt-3 w-full bg-slate-900 text-white text-xs py-2 rounded-lg hover:bg-slate-800">Apply with Career Profile</button>
+                        </div>
+                        <div class="border border-slate-200 p-4 rounded-xl hover:border-indigo-300 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-sm">Python Backend Automation Project</h4>
+                                    <span class="text-xs text-slate-500">Agritech Startup • Short Term</span>
+                                </div>
+                                <span class="bg-indigo-50 text-indigo-600 text-xs px-2 py-1 rounded font-bold">Matches Skills</span>
+                            </div>
+                            <button onclick="applySuggestedOpportunity('Python Backend Automation Project', 'Python Backend Developer', 'Python APIs Flask Django automation project', 'Remote')" class="mt-3 w-full bg-slate-900 text-white text-xs py-2 rounded-lg hover:bg-slate-800">Apply with Career Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <!-- LOGIN & USER PROFILE MODAL -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center">Login to <span class="text-green-600">NEXT STRIDE</span></h2>
+
+            <!-- STUDENT FORM FIELDS -->
+            <form id="form-student" onsubmit="handleLogin(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-slate-600 uppercase">Full Name</label>
+                    <input type="text" id="student-name" required placeholder="John Doe" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-600 uppercase">Department / Major</label>
+                    <input type="text" id="student-dept" required placeholder="Computer Science" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-600 uppercase">Academic Year</label>
+                    <select id="student-year" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-sm">
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-600 uppercase">Key Interests / Subjects</label>
+                    <input type="text" id="student-skills" required placeholder="Python, Mathematics, Logic" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold py-2.5 rounded-lg hover:from-green-700 hover:to-emerald-700 transition text-sm">Enter Student Navigator</button>
+                <div class="mt-4 text-center border-t pt-4">
+                    <p class="text-xs text-slate-500 mb-2">💡 Want to see personalized recommendations?</p>
+                    <button type="button" onclick="showRecommendationPreview()" class="text-green-600 hover:text-emerald-700 font-semibold text-sm underline">
+                        View Career Recommendations
+                    </button>
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+
+    <!-- External JavaScript File Link -->
+    <script src="script.js"></script>
+    <!-- Career Recommendation Engine -->
+    <script src="recommendation-engine.js"></script>
+    <script src="recommendation-ui.js"></script>
+</body>
+</html>

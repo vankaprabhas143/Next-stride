@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Recommendation Engine Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background: linear-gradient(135deg, #eff6ff, #eef2ff, #f8fafc);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen p-6 text-slate-800">
+    <div class="mx-auto max-w-6xl rounded-3xl bg-white p-6 shadow-xl">
+      <h1 class="text-3xl font-bold">Career & Skill Recommendation Engine</h1>
+      <p class="mt-2 text-slate-600">Standalone recommendation demo. This file does not modify the existing app.</p>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <form id="career-form" class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div>
+            <label class="mb-1 block text-sm font-semibold">Student Name</label>
+            <input name="studentName" type="text" class="w-full rounded-xl border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter student name" />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-semibold">Branch / Department</label>
+            <select name="branch" class="w-full rounded-xl border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="computer science">Computer Science</option>
+              <option value="information technology">Information Technology</option>
+              <option value="electronics">Electronics</option>
+              <option value="mechanical">Mechanical</option>
+              <option value="civil">Civil</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-semibold">Academic Year</label>
+            <select name="year" class="w-full rounded-xl border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-semibold">Subjects / Features Already Learned</label>
+            <textarea name="knownSubjects" rows="5" class="w-full rounded-xl border border-slate-300 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Example: Python, C++, DBMS, HTML, CSS"></textarea>
+          </div>
+
+          <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 font-bold text-white shadow-md hover:shadow-lg">Generate Recommendation</button>
+        </form>
+
+        <div id="recommendation-output" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <p class="text-slate-500">Submit the form to see recommendations.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="recommendation-data.js"></script>
+    <script src="recommendation-service.js"></script>
+    <script src="recommendation-ui.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('career-form');
+        const output = document.getElementById('recommendation-output');
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          CareerRecommendationUI.renderFromForm(form, output);
+        });
+      });
+    </script>
+  </body>
+</html>
